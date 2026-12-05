@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.ocr_tmp/
+.DS_Store
+*.pdf
+!results/**/*.pdf

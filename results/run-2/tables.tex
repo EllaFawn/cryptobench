@@ -1,0 +1,69 @@
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{\texttt{keygen}} & \multicolumn{2}{c}{\texttt{encapsulate}} & \multicolumn{2}{c}{\texttt{decapsulate}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+Algorithm & Median & IQR & Median & IQR & Median & IQR \\
+\midrule
+\texttt{RSA-OAEP-3072} & 130 & 119 & 0.0365 & 0.00253 & 1.57 & 0.00572 \\
+\texttt{RSA-OAEP-7680} & 6970 & 6950 & 0.181 & 0.00114 & 28.8 & 0.526 \\
+\texttt{ECDH-P-256} & 0.0139 & 0.00100 & 0.0635 & 0.000573 & 0.0513 & 0.000500 \\
+\texttt{ECDH-P-384} & 0.0820 & 0.00232 & 0.277 & 0.00343 & 0.187 & 0.00104 \\
+\texttt{ECDH-P-521} & 0.0927 & 0.000980 & 0.309 & 0.00244 & 0.210 & 0.000709 \\
+\texttt{X25519} & 0.0274 & 0.0000830 & 0.0580 & 0.000281 & 0.0299 & 0.000126 \\
+\texttt{ML-KEM-768} & 0.0597 & 0.000292 & 0.0145 & 0.000125 & 0.0212 & 0.0000840 \\
+\texttt{ML-KEM-1024} & 0.0857 & 0.000937 & 0.0205 & 0.000124 & 0.0294 & 0.0000830 \\
+\bottomrule
+\end{tabular}
+\caption{Key establishment, times in ms (Environment 2: MacBook Air M1, on battery).}
+\end{table}
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{\texttt{keygen}} & \multicolumn{2}{c}{\texttt{sign}} & \multicolumn{2}{c}{\texttt{verify}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+Algorithm & Median & IQR & Median & IQR & Median & IQR \\
+\midrule
+\texttt{RSA-PSS-3072} & 146 & 116 & 1.60 & 0.00456 & 0.0351 & 0.0000840 \\
+\texttt{RSA-PSS-7680} & 4470 & 4670 & 28.8 & 0.527 & 0.181 & 0.000208 \\
+\texttt{ECDSA-P-256} & 0.0133 & 0.000292 & 0.0207 & 0.000324 & 0.0553 & 0.000167 \\
+\texttt{ECDSA-P-384} & 0.0834 & 0.00128 & 0.119 & 0.000895 & 0.245 & 0.000978 \\
+\texttt{ECDSA-P-521} & 0.0905 & 0.00104 & 0.189 & 0.000625 & 0.334 & 0.000990 \\
+\texttt{Ed25519} & 0.0275 & 0.0000430 & 0.0288 & 0.0000830 & 0.0836 & 0.000125 \\
+\texttt{ML-DSA-44} & 0.0498 & 0.000542 & 0.128 & 0.144 & 0.0479 & 0.000115 \\
+\texttt{ML-DSA-65} & 0.0941 & 0.000698 & 0.233 & 0.248 & 0.0747 & 0.000126 \\
+\texttt{ML-DSA-87} & 0.127 & 0.00106 & 0.336 & 0.274 & 0.121 & 0.000126 \\
+\bottomrule
+\end{tabular}
+\caption{Digital signatures, times in ms (Environment 2: MacBook Air M1, on battery).}
+\end{table}
+\begin{table}[ht]
+\centering
+\begin{tabular}{llrrrr}
+\toprule
+&& \multicolumn{2}{c}{\texttt{encrypt}} & \multicolumn{2}{c}{\texttt{decrypt}} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6}
+Algorithm & Message (B) & Median & IQR & Median & IQR \\
+\midrule
+\texttt{AES-128-GCM} & 64 & 0.000500 & 0.0000410 & 0.000417 & 0.0000420 \\
+\texttt{AES-128-GCM} & 1{,}024 & 0.000625 & 0.0000410 & 0.000583 & 0.0000410 \\
+\texttt{AES-128-GCM} & 16{,}384 & 0.00267 & 0.0000420 & 0.00250 & 0.0000410 \\
+\texttt{AES-128-GCM} & 1{,}048{,}576 & 0.129 & 0.000124 & 0.128 & 0.00242 \\
+\texttt{AES-256-GCM} & 64 & 0.000500 & 0.0000410 & 0.000417 & 0.0000420 \\
+\texttt{AES-256-GCM} & 1{,}024 & 0.000708 & 0.0000420 & 0.000583 & 0.0000420 \\
+\texttt{AES-256-GCM} & 16{,}384 & 0.00308 & 0.0000410 & 0.00287 & 0 \\
+\texttt{AES-256-GCM} & 1{,}048{,}576 & 0.157 & 0.000124 & 0.150 & 0.0000830 \\
+\texttt{ChaCha20-Poly1305} & 64 & 0.000667 & 0.0000410 & 0.000625 & 0.0000418 \\
+\texttt{ChaCha20-Poly1305} & 1{,}024 & 0.00121 & 0.0000410 & 0.00112 & 0.0000307 \\
+\texttt{ChaCha20-Poly1305} & 16{,}384 & 0.00975 & 0.0000420 & 0.00971 & 0.0000410 \\
+\texttt{ChaCha20-Poly1305} & 1{,}048{,}576 & 0.578 & 0.00262 & 0.581 & 0.00532 \\
+\texttt{AES-256-GCM-SIV} & 64 & 0.00108 & 0.0000420 & 0.00100 & 0.0000410 \\
+\texttt{AES-256-GCM-SIV} & 1{,}024 & 0.00237 & 0.0000410 & 0.00233 & 0.000125 \\
+\texttt{AES-256-GCM-SIV} & 16{,}384 & 0.0234 & 0.0000430 & 0.0233 & 0.0000830 \\
+\texttt{AES-256-GCM-SIV} & 1{,}048{,}576 & 1.46 & 0.0253 & 1.46 & 0.00353 \\
+\bottomrule
+\end{tabular}
+\caption{Authenticated encryption, times in ms (Environment 2: MacBook Air M1, on battery).}
+\end{table}
