@@ -39,6 +39,7 @@ LENGTHS = [64, 1024, 16384, 1048576]
 COLOURS = ["#257de0", "#f47230", "#00b894", "#f2a600"]
 MARKERS = ["o", "s", "^", "D"]
 INK = "#333333"
+plt.rcParams["font.size"] = 11
 GRID = "#dddddd"
 
 
@@ -145,11 +146,11 @@ def style_axes(ax):
         ax.spines[side].set_visible(False)
     for side in ("left", "bottom"):
         ax.spines[side].set_color(INK)
-    ax.tick_params(colors=INK, labelsize=9)
+    ax.tick_params(colors=INK, labelsize=10)
 
 
 def bar_plot(s, part, algs, ops, title, path):
-    fig, ax = plt.subplots(figsize=(10, 4.8))
+    fig, ax = plt.subplots(figsize=(8.5, 4.6))
     width = 0.8 / len(ops)
     for i, op in enumerate(ops):
         xs = [j + (i - (len(ops) - 1) / 2) * width for j in range(len(algs))]
@@ -161,10 +162,10 @@ def bar_plot(s, part, algs, ops, title, path):
     ax.set_xticklabels(algs, rotation=30, ha="right", fontfamily="monospace")
     ax.set_ylabel("Median time (ms, log scale)", color=INK)
     ax.set_xlabel("Algorithm", color=INK)
-    ax.set_title(title, color=INK, fontsize=11)
+    ax.set_title(title, color=INK, fontsize=12)
     style_axes(ax)
-    ax.legend(frameon=False, fontsize=9, ncols=len(ops), loc="upper right",
-              prop={"family": "monospace", "size": 9})
+    ax.legend(frameon=False, ncols=len(ops), loc="upper right",
+              prop={"family": "monospace", "size": 10})
     fig.tight_layout()
     for ext in ("png", "pdf"):
         fig.savefig(f"{path}.{ext}", dpi=200)
@@ -172,7 +173,7 @@ def bar_plot(s, part, algs, ops, title, path):
 
 
 def line_plot(s, title, path):
-    fig, ax = plt.subplots(figsize=(8, 5))
+    fig, ax = plt.subplots(figsize=(7, 4.6))
     for i, alg in enumerate(AEAD_ALGS):
         ys = [s[("aead", alg, "encrypt", n)]["median"] for n in LENGTHS]
         ax.plot(LENGTHS, ys, label=alg, color=COLOURS[i], linewidth=2,
@@ -183,10 +184,10 @@ def line_plot(s, title, path):
     ax.set_xticklabels([size_label(n) for n in LENGTHS])
     ax.set_xlabel("Message length (B, log scale)", color=INK)
     ax.set_ylabel("Median encrypt time (ms, log scale)", color=INK)
-    ax.set_title(title, color=INK, fontsize=11)
+    ax.set_title(title, color=INK, fontsize=12)
     style_axes(ax)
     ax.grid(axis="x", which="major", color=GRID, linewidth=0.8)
-    ax.legend(frameon=False, prop={"family": "monospace", "size": 9})
+    ax.legend(frameon=False, prop={"family": "monospace", "size": 10})
     fig.tight_layout()
     for ext in ("png", "pdf"):
         fig.savefig(f"{path}.{ext}", dpi=200)
