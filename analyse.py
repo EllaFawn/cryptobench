@@ -69,6 +69,7 @@ def sig3(x):
     """Format x to three significant figures, without exponent notation."""
     if x == 0:
         return "0"
+    x = float(f"{x:.3g}")  # round first, so 0.00009999 becomes 0.000100
     decimals = 2 - math.floor(math.log10(abs(x)))
     if decimals <= 0:
         return str(int(round(x, decimals)))
@@ -228,7 +229,8 @@ def main(run_dir, label):
              os.path.join(run_dir, "kem"))
     bar_plot(s, "signature", SIG_ALGS, SIG_OPS, f"Digital signatures{suffix}",
              os.path.join(run_dir, "signature"))
-    line_plot(s, f"Authenticated encryption: encrypt{suffix}",
+    line_plot(s, f"Authenticated encryption: encrypt\n{label}" if label
+              else "Authenticated encryption: encrypt",
               os.path.join(run_dir, "aead"))
     print(f"Wrote tables and plots to {run_dir}")
 

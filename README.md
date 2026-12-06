@@ -8,19 +8,20 @@ key establishment, digital signatures and authenticated encryption.
 | `my_project.py` | The benchmark. Writes `raw.csv` (and `environment.txt`) to the directory given on the command line. |
 | `analyse.py` | Computes median and IQR from `raw.csv` and writes the tables and plots. |
 | `compare_runs.py` | Puts the medians of the two runs side by side with their ratio, and writes `results/comparison.md`. |
-| `results/run-1/` | Environment 1: desktop, mains power |
+| `results/run-1/` | Environment 1: desktop PC (AMD Ryzen, Windows 11), mains power |
 | `results/run-2/` | Environment 2: MacBook Air M1 (8 GB), on battery |
 
 ## Reproduce
 
-Both environments use Python 3.15.2 and the package versions in `requirements.txt`.
+Both environments use Python 3.13.17 and the package versions in `requirements.txt`.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python my_project.py results/run-1
-python analyse.py results/run-1 "Environment 1: desktop, mains power"
+python analyse.py results/run-1 "Environment 1: Desktop PC, mains power"
+python analyse.py results/run-2 "Environment 2: MacBook Air M1, on battery"
 python compare_runs.py results/run-1 results/run-2
 ```
 
