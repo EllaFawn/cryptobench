@@ -1,0 +1,8 @@
+cpu_model: AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD
+architecture: AMD64
+logical_cores: 16
+memory_gib: unknown
+os: Windows-11-10.0.26200-SP0
+python: 3.13.17
+cryptography: 51.0.1
+openssl: OpenSSL 4.1.1 1 Dec 2026
